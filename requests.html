@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Grievances & Requests</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1c1c1c, #2c3e50);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            color: #fff;
+        }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 40px;
+        color: #FFB400;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    form {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(10px);
+        padding: 25px 30px;
+        border-radius: 25px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        width: 80%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    input, textarea {
+        padding: 12px 15px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+        resize: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+        color: #ddd;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        border-radius: 15px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, #FF416C, #FF4B2B);
+        color: #fff;
+        font-weight: bold;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.7);
+    }
+
+    .entry {
+        width: 80%;
+        max-width: 600px;
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 20px 25px;
+        margin: 15px 0;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: relative;
+    }
+
+    .entry h3 {
+        margin: 0;
+        font-size: 1.3rem;
+        color: #FFD700;
+    }
+
+    .entry p {
+        margin: 0;
+        font-size: 1.1rem;
+        color: #eee;
+    }
+
+    .delete-btn {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: #ff4b5c;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #fff;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    .delete-btn:hover {
+        background: #ff1c1c;
+    }
+
+</style>
+```
+
+</head>
+<body>
+
+```
+<h1>Grievances & Requests</h1>
+
+<form id="grievanceForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="text" id="subject" placeholder="Department" required>
+    <textarea id="message" rows="4" placeholder="Describe your grievance/request..." required></textarea>
+    <button type="submit">Submit</button>
+</form>
+
+<div id="entries"></div>
+
+<script>
+    const form = document.getElementById('grievanceForm');
+    const entriesDiv = document.getElementById('entries');
+    const grievances = [];
+
+    function renderEntries() {
+        entriesDiv.innerHTML = '';
+        grievances.forEach((entry, index) => {
+            const div = document.createElement('div');
+            div.className = 'entry';
+
+            const h3 = document.createElement('h3');
+            h3.textContent = `${entry.name} - ${entry.subject}`;
+
+            const p = document.createElement('p');
+            p.textContent = entry.message;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.onclick = () => {
+                grievances.splice(index,1);
+                renderEntries();
+            };
+
+            div.appendChild(h3);
+            div.appendChild(p);
+            div.appendChild(deleteBtn);
+            entriesDiv.appendChild(div);
+        });
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if(name && subject && message) {
+            grievances.push({name, subject, message});
+            form.reset();
+            renderEntries();
+        }
+    });
+</script>
+```
+
+</body>
+</html>

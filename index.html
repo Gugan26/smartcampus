@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Campus Dashboard</title>
+    <style>
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-teal: #14B8A6;
+            --bg-dark: #0F172A;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0,0,0,0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1E3A8A, #0F172A 70%, #030712);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            color: #111;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 20px var(--card-shadow);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px var(--card-shadow);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NATIONAL UNIVERSITY</h1>
+    </header>
+
+    <div class="dashboard">
+        <div class="card" onclick="window.location.href='nextindex1.html'">
+            <h2>Attendance</h2>
+            <p>Mark & track attendance</p>
+        </div>
+       <!-- <div class="card" onclick="alert('Access Control Module')">
+            <h2>Access Control</h2>
+            <p>Manage entry/exit permissions</p>
+        </div> -->
+        <div class="card" onclick="window.location.href='timetable_choice.html'">
+            <h2>Timetable</h2>
+            <p>View & manage schedule</p>
+        </div>
+        <div class="card" onclick="window.location.href='announcement_choice.html'">
+            <h2>Announcements</h2>
+            <p>View latest campus news</p>
+        </div>
+        <div class="card" onclick="window.location.href='requests.html'">
+            <h2>Grievances & Requests</h2>
+            <p>Submit complaints & requests</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Smart Campus | Hackathon Demo
+    </footer>
+
+</body>
+</html>

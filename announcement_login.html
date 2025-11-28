@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Staff Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1A306D, #3A5BA0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+    .login-container {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        text-align: center;
+        width: 350px;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+        width: 80%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+    }
+
+    input[type="submit"] {
+        background-color: #FFD700;
+        color: black;
+        border: none;
+        padding: 12px 25px;
+        margin-top: 20px;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: transform 0.3s, background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #FFA500;
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="login-container">
+        <h2>Staff Login</h2>
+        <form id="staffLoginForm">
+            <input type="text" id="staffName" placeholder="Staff Name" required><br>
+            <input type="text" id="staffId" placeholder="Staff ID" required><br>
+            <input type="submit" value="Login" onclick="window.location.href='announcement1.html'">
+        </form>
+    </div>
+
+```
+<script>
+    const form = document.getElementById('staffLoginForm');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault(); // prevent page reload
+
+        const name = document.getElementById('staffName').value.trim();
+        const id = document.getElementById('staffId').value.trim();
+
+        if(name === "" || id === "") {
+            alert("Please fill in both fields!");
+            return;
+        }
+
+        // Example: You can replace this with actual login validation
+        
+    });
+</script>
+```
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webcam Access</title>
+<style>
+    /* ===== BODY ===== */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+        text-align: center;
+        background: rgba(0,0,0,0.4);
+        padding: 30px 50px;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+    }
+
+    h2 {
+        margin-bottom: 25px;
+        font-size: 2rem;
+        letter-spacing: 1px;
+        text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        animation: fadeIn 2s ease forwards;
+    }
+
+    /* ===== VIDEO ===== */
+    video {
+        width: 100%;
+        max-width: 640px;
+        border-radius: 15px;
+        border: 4px solid #fff;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+        margin-bottom: 20px;
+        opacity: 0;
+        animation: fadeIn 2s ease forwards 0.5s;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    /* ===== BUTTONS ===== */
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        background: linear-gradient(135deg, #fff, #f0f0f0);
+        color: #2575fc;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: linear-gradient(135deg, #ffd700, #ff8c00);
+        color: #000;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    button:active {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>📸 Webcam Access</h2>
+    <video id="webcam" autoplay playsinline></video>
+    <div class="buttons">
+        <button id="startBtn">Start Webcam</button>
+        <button id="stopBtn" onclick="window.location.href='nextindex1.html'">Stop Webcam</button>
+    </div>
+</div>
+
+<script>
+    // ===== JS =====
+const video = document.getElementById('webcam');
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
+
+let stream;
+
+// Start webcam
+startBtn.addEventListener('click', async () => {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        video.srcObject = stream;
+    } catch (err) {
+        console.error("Error accessing webcam: ", err);
+        alert("Cannot access webcam. Make sure your camera is connected and allowed in browser settings.");
+    }
+});
+
+// Stop webcam
+stopBtn.addEventListener('click', () => {
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        video.srcObject = null;
+    }
+});
+
+    stopBtn.addEventListener('click', () => {
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            video.srcObject = null;
+        }
+    });
+</script>
+</body>
+</html>

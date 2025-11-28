@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Timetable</title>
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 20px;
+      background: linear-gradient(to right, #f8f9fa, #e9ecef);
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4a90e2;
+      animation: fadeInDown 1s ease;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      animation: fadeIn 1.2s ease;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+      transition: all 0.3s ease;
+    }
+
+    th {
+      background-color: #4a90e2;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    td:hover {
+      background-color: #f1f1f1;
+      transform: scale(1.05);
+      border-radius: 5px;
+    }
+
+    .edit-btn {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .edit-btn:hover {
+      background: #e68900;
+      transform: scale(1.1);
+    }
+
+    /* Popup Box */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 20px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .popup-content input {
+      width: 95%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+
+    .save-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      float: right;
+    }
+
+    .save-btn:hover {
+      background: #3e8e41;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Digital Timetable</h2>
+
+<table id="timetable">
+  <tr>
+    <th>Time</th>
+    <th>Monday</th>
+    <th>Tuesday</th>
+    <th>Wednesday</th>
+    <th>Thursday</th>
+    <th>Friday</th>
+    <th>Edit</th>
+  </tr>
+</table>
+
+<!-- Popup -->
+<div class="popup" id="popupBox">
+  <div class="popup-content">
+    <h3>Edit Timetable</h3>
+
+    <label>Monday</label>
+    <input type="text" id="editMon">
+
+    <label>Tuesday</label>
+    <input type="text" id="editTue">
+
+    <label>Wednesday</label>
+    <input type="text" id="editWed">
+
+    <label>Thursday</label>
+    <input type="text" id="editThu">
+
+    <label>Friday</label>
+    <input type="text" id="editFri">
+
+    <button class="save-btn" onclick="saveChanges()">Save</button>
+  </div>
+</div>
+
+<script>
+  const timetableData = [
+    {time:"9-10", Monday:"Math", Tuesday:"English", Wednesday:"Physics", Thursday:"CS", Friday:"Chemistry"},
+    {time:"10-11", Monday:"English", Tuesday:"Math", Wednesday:"CS", Thursday:"Physics", Friday:"Biology"},
+    {time:"11-12", Monday:"Physics", Tuesday:"CS", Wednesday:"Math", Thursday:"Chemistry", Friday:"English"},
+    {time:"12-1", Monday:"Lunch", Tuesday:"Lunch", Wednesday:"Lunch", Thursday:"Lunch", Friday:"Lunch"},
+    {time:"1-2", Monday:"CS", Tuesday:"Physics", Wednesday:"Chemistry", Thursday:"Math", Friday:"Biology"},
+    {time:"2-3", Monday:"Chemistry", Tuesday:"Biology", Wednesday:"English", Thursday:"CS", Friday:"Math"}
+  ];
+
+  const table = document.getElementById("timetable");
+  let editIndex = null;
+
+  function loadTable() {
+    timetableData.forEach((row, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${row.time}</td>
+        <td>${row.Monday}</td>
+        <td>${row.Tuesday}</td>
+        <td>${row.Wednesday}</td>
+        <td>${row.Thursday}</td>
+        <td>${row.Friday}</td>
+        <td><button class="edit-btn" onclick="openEdit(${idx})">Edit</button></td>
+      `;
+      table.appendChild(tr);
+    });
+  }
+
+  loadTable();
+
+  function openEdit(index) {
+    editIndex = index;
+
+    document.getElementById("editMon").value = timetableData[index].Monday;
+    document.getElementById("editTue").value = timetableData[index].Tuesday;
+    document.getElementById("editWed").value = timetableData[index].Wednesday;
+    document.getElementById("editThu").value = timetableData[index].Thursday;
+    document.getElementById("editFri").value = timetableData[index].Friday;
+
+    document.getElementById("popupBox").style.display = "flex";
+  }
+
+  function saveChanges() {
+    timetableData[editIndex].Monday = document.getElementById("editMon").value;
+    timetableData[editIndex].Tuesday = document.getElementById("editTue").value;
+    timetableData[editIndex].Wednesday = document.getElementById("editWed").value;
+    timetableData[editIndex].Thursday = document.getElementById("editThu").value;
+    timetableData[editIndex].Friday = document.getElementById("editFri").value;
+
+    location.reload(); // refresh to show updated data
+  }
+</script>
+
+</body>
+</html>

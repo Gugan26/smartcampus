@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <script src="script.js" defer></script>
+    <style>
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-teal: #14B8A6;
+            --bg-dark: #0F172A;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(135deg, #1E3A8A, #0F172A 70%, #030712);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3),
+                        0 8px 10px -6px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .container h2 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Updated Input Placeholder & Style */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            background-color: #F9FAFB;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #9CA3AF;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        input:focus {
+            border-color: var(--secondary-teal);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+        }
+        a {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            margin-top: 5px;
+            transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.3);
+        }
+
+        a:hover {
+            background-color: #1A306D;
+            box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.4);
+        }
+
+        a:active { transform: scale(0.99); }
+        body { font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #0F172A; }
+        .container { background: #fff; padding: 40px; border-radius: 16px; text-align: center; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; }
+        button { width: 100%; padding: 15px; background: #1E3A8A; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+        button:hover { background: #1A306D; }
+        #webcam { margin-top: 20px; width: 320px; height: 240px; border: 2px solid #1E3A8A; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>SMART CAMPUS</h2>
+    <input id="email" type="text" placeholder="USER ID">
+    <input id="password" type="password" placeholder="PASSWORD">
+    <button id="loginBtn" onclick="window.location.href='attendence.html'">LOG IN</button>
+    <button id="loginBtn" onclick="window.location.href='index.html'" style="margin-top: 20px">EXIT</button>
+
+
+    <!-- Video element for webcam -->
+    <video id="webcam" autoplay playsinline></video>
+</div>
+
+<script type="module">
+import { FaceDetection } from 'https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/face_detection.js';
+
+const loginBtn = document.getElementById('loginBtn');
+const video = document.getElementById('webcam');
+
+loginBtn.addEventListener('click', async () => {
+    // Open webcam
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        video.style.display = 'block'; // Show video
+    } catch (err) {
+        alert('Error accessing webcam: ' + err);
+    }
+
+    // Here you can also validate login ID & password
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    console.log('USER ID:', email, 'PASSWORD:', password);
+    // After webcam stream, you can redirect if needed
+    // window.location.href = './attendance.html';
+});
+</script>
+
+</body>
+</html>

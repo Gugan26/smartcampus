@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Announcement Choice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1A306D, #3A5BA0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+        }
+
+
+    .container {
+        text-align: center;
+        background-color: rgba(0,0,0,0.4);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+        margin-bottom: 30px;
+    }
+
+    input[type="button"] {
+        background-color: #FFD700;
+        border: none;
+        padding: 15px 30px;
+        margin: 10px;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.3s, background-color 0.3s;
+    }
+
+    input[type="button"]:hover {
+        background-color: #FFA500;
+        transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <h1>SELECT</h1>
+        <input type="button" value="Student" onclick="window.location.href='announcement.html'" >
+        <input type="button" value="Staff" onclick="window.location.href='announcement_login.html'" >
+    </div>
+
+```
+<script>
+    function showMessage(type) {
+        alert('You selected ' + type + ' announcements!');
+    }
+</script>
+```
+
+</body>
+</html>
